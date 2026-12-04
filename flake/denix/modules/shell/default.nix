@@ -1,9 +1,4 @@
-{
-  delib,
-  host,
-  ...
-}:
-{
+{ delib, host, ... }: {
   denix.modules."shell" = {
     options = with delib; {
       enable = boolOption host.cliFeatured;

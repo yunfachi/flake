@@ -1,9 +1,4 @@
-{
-  delib,
-  lib,
-  ...
-}:
-{
+{ delib, lib, ... }: {
   # https://github.com/helix-editor/helix/blob/079a789e8cb08ead67f19e1971a1b7438b37354b/languages.toml#L241
   options.helix = with delib; coercedToOption anything lib.toList list [ ];
 

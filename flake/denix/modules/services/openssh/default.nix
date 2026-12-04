@@ -1,8 +1,4 @@
-{
-  delib,
-  ...
-}:
-{
+{ delib, ... }: {
   denix.modules."services.openssh" = { myconfig, ... }: {
     options = with delib; {
       enable = boolOption true;

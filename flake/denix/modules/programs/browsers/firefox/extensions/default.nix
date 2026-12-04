@@ -1,8 +1,4 @@
-{
-  lib,
-  root,
-  ...
-}:
+{ lib, root, ... }:
 let
   extensions = [
     # keep-sorted start

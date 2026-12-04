@@ -5,14 +5,10 @@
       enable = boolOption host.isDesktop;
     };
 
-    nixos.ifEnabled =
-      { pkgs, lib, ... }:
-      {
-        nix.settings = {
-          substituters = [
-            "https://mirror.yandex.ru/nixos"
-          ];
-        };
+    nixos.ifEnabled = { pkgs, lib, ... }: {
+      nix.settings = {
+        substituters = [ "https://mirror.yandex.ru/nixos" ];
       };
+    };
   };
 }

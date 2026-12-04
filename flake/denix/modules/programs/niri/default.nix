@@ -14,10 +14,7 @@
     };
 
     nixos.ifEnabled =
-      {
-        pkgs,
-        ...
-      }:
+      { pkgs, ... }:
       let
         inherit (inputs.niri-nix.lib) validatedConfigFor mkNiriKDL;
         inherit (inputs.niri-nix.packages.${pkgs.stdenv.hostPlatform.system}) niri-unstable;

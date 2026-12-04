@@ -1,9 +1,4 @@
-{
-  delib,
-  inputs,
-  ...
-}:
-{
+{ delib, inputs, ... }: {
   denix.modules."programs.browsers.chrome" = { myconfig, ... }: {
     options = with delib; {
       enable = boolOption myconfig.programs.browsers.enable;
@@ -25,9 +20,7 @@
     ];
 
     nixos.ifEnabled = { pkgs, ... }: {
-      environment.systemPackages = [
-        inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ];
+      environment.systemPackages = [ inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default ];
     };
   };
 }

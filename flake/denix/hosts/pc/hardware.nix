@@ -18,9 +18,7 @@
         nixpkgs.hostPlatform = "x86_64-linux";
         system.stateVersion = "26.11";
 
-        imports = [
-          (modulesPath + "/installer/scan/not-detected.nix")
-        ];
+        imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
         hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 

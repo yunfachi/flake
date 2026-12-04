@@ -1,9 +1,4 @@
-{
-  delib,
-  inputs,
-  ...
-}:
-{
+{ delib, inputs, ... }: {
   denix.modules."shell.prompt" = { cfg, myconfig, ... }: {
     options = with delib; { pkgs, ... }: {
       enable = boolOption myconfig.shell.enable;

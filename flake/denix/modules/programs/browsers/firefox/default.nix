@@ -1,8 +1,4 @@
-{
-  delib,
-  ...
-}:
-{
+{ delib, ... }: {
   denix.modules."programs.browsers.firefox" = { myconfig, ... }: {
     options = with delib; {
       enable = boolOption myconfig.programs.browsers.enable;

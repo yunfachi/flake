@@ -1,8 +1,4 @@
-{
-  lib,
-  ...
-}:
-{
+{ lib, ... }: {
   config = {
     helix = { pkgs, ... }: {
       extraPackages = with pkgs; [

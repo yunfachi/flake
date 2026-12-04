@@ -1,9 +1,4 @@
-{
-  delib,
-  host,
-  ...
-}:
-{
+{ delib, host, ... }: {
   denix.modules."networking" = {
     options = with delib; {
       enable = boolOption true;

@@ -60,9 +60,7 @@ in
             self.shortRev or self.dirtyShortRev or "dirty"
           }";
         };
-        imports = [
-          "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix"
-        ];
+        imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix" ];
         environment.etc."install-closure".source = "${
           pkgs.closureInfo { rootPaths = dependencies; }
         }/store-paths";

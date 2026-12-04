@@ -1,5 +1,4 @@
-{ inputs, config, ... }:
-{
+{ inputs, config, ... }: {
   imports = [ inputs.denix.flakeModule ];
 
   # TODO: use betterHosts

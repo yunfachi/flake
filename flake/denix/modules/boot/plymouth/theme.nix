@@ -1,8 +1,4 @@
-{
-  self,
-  ...
-}:
-{
+{ self, ... }: {
   denix.modules."boot.plymouth" = {
     nixos.ifEnabled =
       {

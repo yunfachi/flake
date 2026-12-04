@@ -5,30 +5,26 @@
       boot.mode = "uefi";
     };
 
-    nixos.ifEnabled =
-      { modulesPath, ... }:
-      {
-        networking.hostId = "2ec19280";
+    nixos.ifEnabled = { modulesPath, ... }: {
+      networking.hostId = "2ec19280";
 
-        nixpkgs.hostPlatform = "x86_64-linux";
-        system.stateVersion = "26.11";
+      nixpkgs.hostPlatform = "x86_64-linux";
+      system.stateVersion = "26.11";
 
-        imports = [
-          (modulesPath + "/profiles/qemu-guest.nix")
+      imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
+
+      boot = {
+        initrd.availableKernelModules = [
+          "ata_piix"
+          "uhci_hcd"
+          "virtio_pci"
+          "sr_mod"
+          "virtio_blk"
         ];
 
-        boot = {
-          initrd.availableKernelModules = [
-            "ata_piix"
-            "uhci_hcd"
-            "virtio_pci"
-            "sr_mod"
-            "virtio_blk"
-          ];
-
-          zfs.forceImportRoot = true;
-          zfs.devNodes = "/dev/disk/by-uuid";
-        };
+        zfs.forceImportRoot = true;
+        zfs.devNodes = "/dev/disk/by-uuid";
       };
+    };
   };
 }

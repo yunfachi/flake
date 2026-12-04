@@ -9,40 +9,39 @@
       ];
     };
 
-    nixos.always =
-      { pkgs, lib, ... }:
-      {
-        nix = {
-          package = lib.mkForce pkgs.nixVersions.latest;
+    nixos.always = { pkgs, lib, ... }: {
 
-          settings = {
-            experimental-features = [
-              "nix-command"
-              "flakes"
-              "blake3-hashes"
-              "auto-allocate-uids"
-              "cgroups"
-            ];
-            trusted-users = lib.mkForce [
-              "root"
-              "@wheel"
-            ];
+      nix = {
+        package = lib.mkForce pkgs.nixVersions.latest;
 
-            auto-allocate-uids = true;
-            flake-registry = "";
-            warn-dirty = false;
-            log-lines = 50;
-            # secret-key-files = TODO;
+        settings = {
+          experimental-features = [
+            "nix-command"
+            "flakes"
+            "blake3-hashes"
+            "auto-allocate-uids"
+            "cgroups"
+          ];
+          trusted-users = lib.mkForce [
+            "root"
+            "@wheel"
+          ];
 
-            connect-timeout = 5;
-            stalled-download-timeout = 10;
-            download-buffer-size = 128 * 1024 * 1024;
-          };
+          auto-allocate-uids = true;
+          flake-registry = "";
+          warn-dirty = false;
+          log-lines = 50;
+          # secret-key-files = TODO;
 
-          channel.enable = false;
-          nixPath = [ "nixpkgs=flake:nixpkgs" ];
-          registry.nixpkgs.flake = inputs.nixpkgs;
+          connect-timeout = 5;
+          stalled-download-timeout = 10;
+          download-buffer-size = 128 * 1024 * 1024;
         };
+
+        channel.enable = false;
+        nixPath = [ "nixpkgs=flake:nixpkgs" ];
+        registry.nixpkgs.flake = inputs.nixpkgs;
       };
+    };
   };
 }
