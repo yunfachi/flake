@@ -74,6 +74,8 @@
     niri-nix.url = "git+https://codeberg.org/BANanaD3V/niri-nix";
     niri-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    nix-casino.url = "github:yunfachi/nix-casino";
+
     nixowos.url = "github:yunfachi/nixowos";
     nixowos.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -90,7 +92,11 @@
     inputs:
     inputs.flake-parts.lib.mkFlake
       {
-        inherit inputs;
+        inputs = inputs // rec {
+          nixpkgs = inputs.nixpkgs // {
+            lib = inputs.nixpkgs.lib.extend (_: prev: inputs.nix-casino.lib.snakify_attrs { target = prev; });
+          };
+        };
         /**
           Using `self.outPath` can lead to infinite recursion, especially in `imports`,
           because `self` represents the fully evaluated flake result.
@@ -100,11 +106,10 @@
         specialArgs.root = ./.;
       }
       (
-        { root, ... }:
-        {
-          imports = inputs.denix.lib.umport {
-            path = root + "/flake";
-          };
+        { root, ... }: {
+          imports = map inputs.nix-casino.lib.snake_import (
+            inputs.denix.lib.umport { path = root + "/flake"; }
+          );
         }
       );
 }
