@@ -34,6 +34,11 @@
           "3rdparty".Extensions = {
 
           };
+
+          DNSOverHTTPS = {
+            Enabled = false;
+            Locked = true;
+          };
         };
       };
     };
