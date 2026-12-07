@@ -40,3 +40,14 @@ nix run .#nixosConfigurations.pc.config.system.build.vm
 ```
 > Press `Ctrl+Alt+G` to release keyboard and mouse grab.  
 > The user password is the same as the username.
+
+### Temporarily open sshd on 0.0.0.0:22
+
+```bash
+# Enable public SSH listener and open port 22 in firewall
+sudo sshd-public-on
+
+# Stop public listener and close port 22
+sudo sshd-public-off
+```
+> Active sessions remain connected after running `ssh-public-off`.
