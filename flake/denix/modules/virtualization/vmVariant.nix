@@ -9,6 +9,9 @@
           qemu.options = [
             "-device virtio-vga-gl"
             "-display sdl,gl=on"
+            "-audiodev pipewire,id=snd0"
+            "-device ich9-intel-hda"
+            "-device hda-output,audiodev=snd0"
           ];
         };
 
