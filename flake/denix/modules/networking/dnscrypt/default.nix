@@ -10,6 +10,7 @@
         "9.9.9.11"
         "2620:fe::fe"
       ];
+      cloakingRules = attrsOfOption (listOf str) [ ];
     };
 
     myconfig.ifEnabled.persist.directories = [
@@ -22,7 +23,12 @@
     ];
 
     nixos.ifEnabled =
-      { lib, config, ... }:
+      {
+        lib,
+        config,
+        pkgs,
+        ...
+      }:
       let
         portStr = toString cfg.port;
         v4Bootstrap = builtins.filter (ip: !(lib.hasInfix ":" ip)) cfg.bootstrapResolvers;
@@ -113,6 +119,13 @@
                 }
               ];
             };
+          }
+          // lib.optionalAttrs (cfg.cloakingRules != { }) {
+            cloaking_rules = pkgs.writeText "cloaking-rules.txt" (
+              lib.concat_map_attrs_string_sep "\n" (
+                domain: targets: "${domain} ${lib.concat_strings_sep " " targets}"
+              ) cfg.cloakingRules
+            );
           };
         };
 
