@@ -32,3 +32,11 @@ lsblk; printf "Device: "; read -r d && [ -b "/dev/${d#/dev/}" ] && printf "Write
 ```bash
 nix run .#update-firefox-addons
 ```
+
+### Run VM
+
+```bash
+nix run .#nixosConfigurations.pc.config.system.build.vm
+```
+> Press `Ctrl+Alt+G` to release keyboard and mouse grab.  
+> The user password is the same as the username.
