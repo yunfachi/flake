@@ -26,6 +26,7 @@
                   https://wallhaven.cc/w/w5x99p
                   https://wallhaven.cc/w/vpeek5
                   https://wallhaven.cc/w/vpe9w8
+                  https://danbooru.donmai.us/posts/12203767
                 */
                 default.path = builtins.fetchurl {
                   url = "https://w.wallhaven.cc/full/85/wallhaven-85mqwy.png";
